@@ -24,13 +24,12 @@ For example, `organisations/example-studio.md`:
 ---
 name: Example Studio
 url: https://example.com
-since: 2020
 ---
 
 About the organisation.
 ```
 
-Only `name` is required. `url` and `since` are optional; `since` is an integer year.
+Only `name` is required; `url` is optional. The displayed start year is derived from the earliest associated work item.
 
 For example, `work/example-project.md`:
 

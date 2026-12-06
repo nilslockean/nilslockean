@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
 import { formatDate } from '../../lib/content';
 export async function getStaticPaths() {
   return (await getCollection('writing')).map((article) => ({ params: { slug: article.id }, props: { article } }));
@@ -9,6 +10,6 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 ---
 <Base title={article.data.title} description={article.data.description} type="article">
-  <a class="back-link" href="/writing/">&larr; All writing</a>
+  <a class="back-link" href="/writing/"><ArrowIcon direction="left" /> All writing</a>
   <article class="article"><header class="page-heading"><h1>{article.data.title}</h1><p class="article-date"><time datetime={article.data.date}>{formatDate(article.data.date, true)}</time></p>{article.data.description && <p class="heading-description">{article.data.description}</p>}</header><div class="prose"><Content /></div></article>
 </Base>

@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
 import WorkList from '../../components/WorkList.astro';
-import { getWork, getWriting } from '../../lib/content';
+import { getSince, getWork, getWriting } from '../../lib/content';
 export async function getStaticPaths() {
   const organisations = await getCollection('organisations');
   return organisations.map((organisation) => ({ params: { slug: organisation.id }, props: { organisation } }));
@@ -11,13 +12,14 @@ const { organisation } = Astro.props;
 const { Content } = await render(organisation);
 const [allWork, organisations, writing] = await Promise.all([getWork(), getCollection('organisations'), getWriting()]);
 const work = allWork.filter((item) => item.data.organisation === organisation.id);
+const since = getSince(work, organisation.id);
 ---
 <Base title={organisation.data.name}>
-  <a class="back-link" href="/people/">&larr; People and places</a>
+  <a class="back-link" href="/people/"><ArrowIcon direction="left" /> People and places</a>
   <div class="page-heading"><h1>{organisation.data.name}</h1></div>
   <div class="organisation-intro"><div class="prose"><Content /></div><dl class="metadata">
-    {organisation.data.since && <div><dt>Since</dt><dd>{organisation.data.since}</dd></div>}
-    {organisation.data.url && <div><dt>Website</dt><dd><a href={organisation.data.url}>{new URL(organisation.data.url).hostname} <span aria-hidden="true">&nearr;</span></a></dd></div>}
+    {since && <div><dt>Since</dt><dd>{since}</dd></div>}
+    {organisation.data.url && <div><dt>Website</dt><dd><a href={organisation.data.url}>{new URL(organisation.data.url).hostname} <ArrowIcon direction="external" /></a></dd></div>}
   </dl></div>
   <h2 class="section-label">Related work</h2>
   {work.length ? <WorkList {work} {organisations} {writing} showOrganisation={false} /> : <p class="empty">No related work yet.</p>}

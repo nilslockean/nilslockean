@@ -18,7 +18,6 @@ const organisations = defineCollection({
   loader: glob({ base: '../../packages/content/organisations', pattern: '**/*.md' }),
   schema: z.object({
     name: z.string(), url: z.url().optional(),
-    since: z.number().int().min(1).max(9999).optional(),
   }),
 });
 const work = defineCollection({

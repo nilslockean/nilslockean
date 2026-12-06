@@ -1,15 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import { getSince, getWork } from '../../lib/content';
 
 const organisations = (await getCollection('organisations')).sort((a, b) =>
   a.data.name.localeCompare(b.data.name, 'en-GB'),
 );
+const work = await getWork();
 ---
 <Base title="People and places" description="Places and people Nils Lockean has worked with over the years.">
-  <a class="back-link" href="/work/">&larr; All work</a>
+  <a class="back-link" href="/work/"><ArrowIcon direction="left" /> All work</a>
   <div class="page-heading"><h1>People and places</h1><p class="heading-description">Places and people I've worked with over the years.</p></div>
   <ul class="organisation-list">
-    {organisations.map((organisation) => <li><a href={`/people/${organisation.id}/`}>{organisation.data.name}</a></li>)}
+    {organisations.map((organisation) => {
+      const since = getSince(work, organisation.id);
+      return <li><a href={`/people/${organisation.id}/`}><span>{organisation.data.name}</span>{since && <span class="organisation-since">Since {since}</span>}</a></li>;
+    })}
   </ul>
 </Base>

@@ -21,6 +21,11 @@ export function formatDate(value: string, full = false): string {
   }).format(date);
 }
 
+export function getSince(work: CollectionEntry<'work'>[], organisationId: string): string | undefined {
+  const dates = work.filter((entry) => entry.data.organisation === organisationId).map((entry) => entry.data.date);
+  return dates.sort()[0]?.slice(0, 4);
+}
+
 export async function getWork() {
   const [work, organisations] = await Promise.all([getCollection('work'), getCollection('organisations')]);
   const ids = new Set(organisations.map((organisation) => organisation.id));
