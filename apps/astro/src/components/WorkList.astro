@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+import { siAstro, siCarrd, siGoogleappsscript, siJavascript, siNetlify, siPhp, siReact, siSanity, siWordpress } from 'simple-icons';
+interface Props { work: CollectionEntry<'work'>[]; organisations: CollectionEntry<'organisations'>[]; writing: CollectionEntry<'writing'>[]; showOrganisation?: boolean }
+const { work, organisations, writing, showOrganisation = true } = Astro.props;
+const icons: Record<string, { title: string; path: string }> = { astro: siAstro, carrd: siCarrd, 'google-apps-script': siGoogleappsscript, javascript: siJavascript, netlify: siNetlify, php: siPhp, react: siReact, sanity: siSanity, wordpress: siWordpress };
+---
+<div class="entries">{work.map((item) => {
+    const organisation = organisations.find((entry) => entry.id === item.data.organisation);
+    const related = writing.filter((entry) => item.data.relatedWriting?.includes(entry.id));
+    return <article class="entry">
+      <div class="entry-heading"><h2>{item.data.title}</h2><time datetime={item.data.date}>{formatDate(item.data.date)}</time></div>
+      {showOrganisation && organisation && <a class="organisation-link" href={`/people/${organisation.id}/`}>{organisation.data.name}</a>}
+      <p>{item.data.description}</p>
+      {(item.data.technologies?.length ?? 0) > 0 && <ul class="technologies" aria-label="Technologies">{item.data.technologies?.map((technology) => <li>{icons[technology] && <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={icons[technology].path} /></svg>}<span>{icons[technology]?.title ?? technology}</span></li>)}</ul>}
+      {related.length > 0 && <p class="related">Related writing: {related.map((article, index) => <><a href={`/writing/${article.id}/`}>{article.data.title}</a>{index < related.length - 1 && ', '}</>)}</p>}
+    </article>;
+  })}</div>

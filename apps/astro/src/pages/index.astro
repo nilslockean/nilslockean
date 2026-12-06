@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpg';
+import Base from '../layouts/Base.astro';
+const about = await getEntry('pages', 'about');
+if (!about) throw new Error('Missing about page');
+const { Content } = await render(about);
+---
+<Base title={about.data.title}>
+  <div class="page-heading"><h1>About</h1></div>
+  <div class="about-layout">
+    <figure class="portrait"><Image src={profile} alt="Nils Lockean" widths={[150, 300, 450]} sizes="150px" /></figure>
+    <div class="prose"><Content /></div>
+  </div>
+  <p>More about my <a href="/work/">work</a> and <a href="/writing/">writing</a>.</p>
+</Base>
