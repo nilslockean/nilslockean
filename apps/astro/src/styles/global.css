@@ -146,6 +146,9 @@ figcaption,
   float: right;
   width: 150px;
   margin: 0 0 24px 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  outline: 4px solid rgba(0, 0, 0, 0.05);
 }
 .portrait img {
   display: block;
