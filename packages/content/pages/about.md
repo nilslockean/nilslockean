@@ -1,5 +1,5 @@
 ---
-title: About
+title: Nils Lockean
 ---
 
 I'm a software developer with a background in frontend development, product engineering and technical leadership. I'm particularly interested in how we build software, how we organise the people building it, and how we create environments in which both software and people can thrive.
