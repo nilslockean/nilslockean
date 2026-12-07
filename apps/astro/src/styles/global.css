@@ -81,18 +81,24 @@ a:hover {
 .site-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 2rem;
   padding-block: 36px;
 }
 .identity {
   display: inline-flex;
   text-decoration: none;
+  align-items: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  gap: 1rem;
+  letter-spacing: 0.05rem;
+  font-size: 1.15rem;
+  text-wrap: nowrap;
 }
 nav,
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
   gap: 24px;
 }
 nav a {
@@ -376,7 +382,6 @@ figcaption,
 }
 @media (max-width: 520px) {
   .site-header {
-    align-items: flex-start;
     gap: 20px;
     padding-block: 28px;
   }
@@ -392,7 +397,6 @@ figcaption,
     gap: 8px;
   }
   .entry-heading {
-    flex-wrap: wrap;
     gap: 4px 16px;
   }
   .organisation-intro {

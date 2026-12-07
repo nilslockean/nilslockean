@@ -23,7 +23,6 @@ const { Content } = await render(article);
       <p class="article-date">
         <time datetime={article.data.date}>{formatDate(article.data.date, true)}</time>
       </p>
-      {article.data.description && <p class="heading-description">{article.data.description}</p>}
     </header>
     <div class="prose">
       <Content />
