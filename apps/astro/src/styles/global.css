@@ -86,8 +86,7 @@ a:hover {
   padding-block: 36px;
 }
 .identity {
-  font-size: 1.125rem;
-  font-weight: 700;
+  display: inline-flex;
   text-decoration: none;
 }
 nav,
@@ -369,6 +368,11 @@ figcaption,
   padding-block: 24px 40px;
   color: var(--muted-foreground);
   font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 @media (max-width: 520px) {
   .site-header {

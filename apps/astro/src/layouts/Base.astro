@@ -39,7 +39,20 @@ const path = Astro.url.pathname;
     </a>
     <header class="site-header shell">
       <a class="identity" href="/" aria-label="Nils Lockean, home">
-        NL
+        <svg width="27" height="36" viewBox="0 0 279 372" fill="none" aria-hidden="true">
+          <path
+            d="M46.5 116.25V348.75L279 372L46.5 116.25Z"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            fill="currentColor"
+          />
+          <path
+            d="M0 0L232.5 255.75V23.25L0 0Z"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            fill="currentColor"
+          />
+        </svg>
       </a>
       <nav aria-label="Main navigation">
         <a href="/" aria-current={path === "/" ? "page" : undefined}>
@@ -65,6 +78,7 @@ const path = Astro.url.pathname;
         <a href="https://www.linkedin.com/in/nilslockean/">LinkedIn</a>
         <a href="mailto:nils@lockean.se">Email</a>
       </div>
+      <p class="mt-6">&copy; Nils Lockean</p>
     </footer>
   </body>
 </html>
