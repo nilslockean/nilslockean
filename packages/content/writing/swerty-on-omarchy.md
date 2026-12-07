@@ -1,5 +1,5 @@
 ---
-title: Swerty on Omarchy - The Right Way
+title: How to set up Swerty on Omarchy
 description: I can't believe it took me over 15 years as a software developer before I realised how superior the US keyboard layout is to the one we default to in Sweden.
 date: "2026-07-10"
 ---
