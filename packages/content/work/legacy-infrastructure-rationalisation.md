@@ -1,7 +1,7 @@
 ---
-title: Started an audit of legacy software and infrastructure
-date: "2026-01-01"
-description: Initiated an ongoing audit of legacy software and hosting to identify opportunities to reduce risk, retire services and clarify ownership.
+title: Led legacy software & infrastructure consolidation
+date: "2026-10-02"
+description: Audited inherited regional SaaS products and hosting estates, reverse-engineering undocumented services to establish ownership, retire redundant systems, and consolidate active workloads into AWS.
 organisation: everway
 technologies: []
 ---
