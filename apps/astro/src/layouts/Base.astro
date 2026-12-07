@@ -1,12 +1,21 @@
 ---
-import '@fontsource-variable/host-grotesk';
-import '../styles/global.css';
-interface Props { title?: string; description?: string; type?: 'website' | 'article' }
-const { title, description = 'Nils Lockean is a principal software engineer working across product, technology and technical leadership.', type = 'website' } = Astro.props;
-const pageTitle = title ? `${title} | Nils Lockean` : 'Nils Lockean | Principal software engineer';
+import "@fontsource-variable/host-grotesk";
+import "../styles/global.css";
+interface Props {
+  title?: string;
+  description?: string;
+  type?: "website" | "article";
+}
+const {
+  title,
+  description = "Nils Lockean is a principal software engineer working across product, technology and technical leadership.",
+  type = "website",
+} = Astro.props;
+const pageTitle = title ? `${title} | Nils Lockean` : "Nils Lockean | Principal software engineer";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -25,20 +34,37 @@ const path = Astro.url.pathname;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <header class="site-header shell">
       <a class="identity" href="/" aria-label="Nils Lockean, home">
         NL
       </a>
       <nav aria-label="Main navigation">
-        <a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a>
-        <a href="/work/" aria-current={path.startsWith('/work') || path.startsWith('/people') ? 'page' : undefined}>Work</a>
-        <a href="/writing/" aria-current={path.startsWith('/writing') ? 'page' : undefined}>Writing</a>
+        <a href="/" aria-current={path === "/" ? "page" : undefined}>
+          About
+        </a>
+        <a
+          href="/work/"
+          aria-current={path.startsWith("/work") || path.startsWith("/people") ? "page" : undefined}
+        >
+          Work
+        </a>
+        <a href="/writing/" aria-current={path.startsWith("/writing") ? "page" : undefined}>
+          Writing
+        </a>
       </nav>
     </header>
-    <main id="main" class="shell"><slot /></main>
+    <main id="main" class="shell">
+      <slot />
+    </main>
     <footer class="site-footer shell">
-      <div class="footer-links"><a href="https://github.com/nilslockean">GitHub</a><a href="https://www.linkedin.com/in/nilslockean/">LinkedIn</a><a href="mailto:nils@lockean.se">Email</a></div>
+      <div class="footer-links">
+        <a href="https://github.com/nilslockean">GitHub</a>
+        <a href="https://www.linkedin.com/in/nilslockean/">LinkedIn</a>
+        <a href="mailto:nils@lockean.se">Email</a>
+      </div>
     </footer>
   </body>
 </html>

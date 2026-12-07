@@ -1,9 +1,32 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { formatDate, getWriting } from '../../lib/content';
+import Base from "../../layouts/Base.astro";
+import { formatDate, getWriting } from "../../lib/content";
 const writing = await getWriting();
 ---
-<Base title="Writing" description="Writing by Nils Lockean on software, product and engineering leadership.">
-  <div class="page-heading"><h1>Writing</h1><p class="heading-description">Thoughts on software and the people who make it.</p></div>
-  {writing.length ? <div class="writing-list">{writing.map((article) => <article class="writing-entry"><div class="entry-heading"><h2><a href={`/writing/${article.id}/`}>{article.data.title}</a></h2><time datetime={article.data.date}>{formatDate(article.data.date)}</time></div>{article.data.description && <p>{article.data.description}</p>}</article>)}</div> : <p class="empty">Nothing published here yet. Check back soon.</p>}
+
+<Base
+  title="Writing"
+  description="Writing by Nils Lockean on software, product and engineering leadership."
+>
+  <div class="page-heading">
+    <h1>Writing</h1>
+    <p class="heading-description">Thoughts on software and the people who make it.</p>
+  </div>
+  {writing.length ? (
+    <div class="writing-list">
+      {writing.map((article) => (
+        <article class="writing-entry">
+          <div class="entry-heading">
+            <h2>
+              <a href={`/writing/${article.id}/`}>{article.data.title}</a>
+            </h2>
+            <time datetime={article.data.date}>{formatDate(article.data.date)}</time>
+          </div>
+          {article.data.description && <p>{article.data.description}</p>}
+        </article>
+      ))}
+    </div>
+  ) : (
+    <p class="empty">Nothing published here yet. Check back soon.</p>
+  )}
 </Base>

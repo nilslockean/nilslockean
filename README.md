@@ -14,6 +14,8 @@ pnpm dev
 
 Run `pnpm check` to validate the app and `pnpm build` to check and build it. Run these commands from the workspace root.
 
+Run `pnpm lint` for Oxlint, `pnpm format` to format code, CSS and SVG files, and `pnpm format:check` to check formatting. Oxlint checks JavaScript and TypeScript, including scripts in Astro files; it does not lint Astro templates. Keep using `pnpm check` for Astro diagnostics.
+
 ## Content
 
 Markdown lives in `packages/content/`: `pages/` contains page content, `work/` contains work entries, `organisations/` contains organisation profiles, and `writing/` contains articles. Add a `.md` file to the relevant directory; its filename without `.md` is its ID. There is no draft mechanism: content in these collections is published on build.
