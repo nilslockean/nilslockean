@@ -1,10 +1,10 @@
 ---
 title: How to set up Swerty on Omarchy
-description: I can't believe it took me over 15 years as a software developer before I realised how superior the US keyboard layout is to the one we default to in Sweden.
+description: I can't believe it took me almost 15 years as a software developer before I realised how superior the US keyboard layout is to the one we default to in Sweden.
 date: "2026-07-10"
 ---
 
-I can't believe it took me over 15 years as a software developer before I realised how superior the US keyboard layout is to the one we default to in Sweden. The placement of `{}`, `[]`, `<>`, and `;:` in the Swedish layout is a constant source of frustration when you write code all day. Swerty — a hybrid that keeps the Swedish letters `åäö` in their usual spots while moving the brackets, semicolon, and other symbols to US positions — is the perfect middle ground. But installing it on Arch with Hyprland? That turned into a rabbit hole.
+I can't believe it took me almost 15 years as a software developer before I realised how superior the US keyboard layout is to the one we default to in Sweden. The placement of `{}`, `[]`, `<>`, and `;:` in the Swedish layout is a constant source of frustration when you write code all day. Swerty — a hybrid that keeps the Swedish letters `åäö` in their usual spots while moving the brackets, semicolon, and other symbols to US positions — is the perfect middle ground. But installing it on Arch with Hyprland? That turned into a rabbit hole.
 
 ## The problem
 
