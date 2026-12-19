@@ -1,3 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path fill="currentColor" d="M10 52V12h9l26 26V12h9v40h-9L19 26v26z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 279 372">
+  <path d="M46.5 116.25V348.75L279 372L46.5 116.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="#000" />
+  <path d="M0 0L232.5 255.75V23.25L0 0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#000" />
 </svg>
